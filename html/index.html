@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="tablet-container">
+        <!-- Tablet Outer Frame (Black) -->
+        <div class="tablet-frame">
+            <!-- Tablet Top Bar -->
+            <div class="tablet-topbar">
+                <span class="tablet-title">Time Management System</span>
+                <span class="watermark">Soft1vy / Leah's Workshop</span>
+            </div>
+            
+            <!-- Tablet Screen -->
+            <div class="tablet-screen">
+                <!-- Login Screen -->
+                <div id="loginScreen" class="screen active">
+                    <div class="login-container">
+                        <h1 id="loginGreeting">Good Morning</h1>
+                        <p id="playerName">[Player Name]</p>
+                        
+                        <div class="login-form">
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" placeholder="Enter username" readonly value="Officer_001">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" placeholder="Enter password" readonly value="••••••••">
+                            </div>
+                            
+                            <button class="btn-login" onclick="handleLogin()">Login</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Login Loading Screen -->
+                <div id="loadingScreen" class="screen">
+                    <div class="login-loading">
+                        <h2>Logging in...</h2>
+                        <div class="loader"></div>
+                        <p id="loadingText">Authenticating credentials...</p>
+                    </div>
+                </div>
+                
+                <!-- Main Menu Screen -->
+                <div id="mainScreen" class="screen">
+                    <div class="main-menu">
+                        <h2 id="mainGreeting">What do you want to do today?</h2>
+                        
+                        <div class="button-group">
+                            <button class="btn-action btn-clockin" onclick="handleClockIn()">
+                                <span class="btn-icon">⏰</span>
+                                Clock In
+                            </button>
+                            
+                            <button class="btn-action btn-checktime" onclick="handleCheckTime()">
+                                <span class="btn-icon">📊</span>
+                                Check Time
+                            </button>
+                            
+                            <button class="btn-action btn-clockout" onclick="handleClockOut()">
+                                <span class="btn-icon">🚪</span>
+                                Clock Out
+                            </button>
+                        </div>
+                        
+                        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                    </div>
+                </div>
+                
+                <!-- Check Time Screen -->
+                <div id="checkTimeScreen" class="screen">
+                    <div class="checktime-container">
+                        <div class="checktime-header">
+                            <h2>Your Work Hours</h2>
+                            <button class="btn-back" onclick="handleGoBack()">← Back</button>
+                        </div>
+                        
+                        <div class="hours-display">
+                            <div class="total-hours">
+                                <span class="label">Total Hours Worked</span>
+                                <span id="totalHours" class="value">0.00</span>
+                            </div>
+                            
+                            <div class="clock-status">
+                                <span class="label">Current Status</span>
+                                <span id="clockStatus" class="value status-clocked-out">Clocked Out</span>
+                            </div>
+                        </div>
+                        
+                        <div class="history-container">
+                            <h3>Clock History</h3>
+                            <div id="clockHistory" class="history-list">
+                                <p class="no-data">No clock in data available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Error Screen -->
+                <div id="errorScreen" class="screen">
+                    <div class="error-container">
+                        <h2>⚠️ Error</h2>
+                        <p id="errorMessage">An error occurred</p>
+                        <button class="btn-action" onclick="handleGoBack()">Go Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
